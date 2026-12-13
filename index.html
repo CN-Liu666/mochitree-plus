@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07110f"><title>MochiTree Plus ·  — 圣诞心愿秘境</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap');
+:root{--gold:#dfc58e;--cream:#f4ead5;--muted:#aeb9aa;--glass:rgba(8,20,17,.72);--line:rgba(222,194,132,.28)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050e0c;color:var(--cream);font-family:'Noto Serif SC',serif}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.8s ease}
+body.entered #world{opacity:1}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 22%,rgba(0,0,0,.42) 100%)}
+header{position:fixed;z-index:5;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;opacity:0;transition:opacity 1s}
+body.entered header{opacity:1}
+.brand{font:500 14px 'Cormorant Garamond';letter-spacing:.42em;color:var(--gold)}.brand small{display:block;font:9px 'Noto Serif SC';letter-spacing:.28em;color:#aab5a5;margin-top:5px}
+.nav{display:flex;gap:8px;pointer-events:auto}.nav button,.iconbtn{border:1px solid var(--line);background:rgba(7,19,15,.38);color:var(--cream);padding:9px 14px;border-radius:30px;font:10px 'Noto Serif SC';letter-spacing:.12em;backdrop-filter:blur(14px);cursor:pointer}
+.intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 40%,#1b3a2c 0,#0b2019 48%,#050d0b 100%);transition:opacity 1.4s,visibility 1.4s}
+.intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{width:min(390px,92vw);padding:34px 28px 28px;text-align:center;position:relative;border:1px solid rgba(220,193,132,.38);background:linear-gradient(145deg,rgba(246,232,203,.09),rgba(5,16,12,.3));box-shadow:0 25px 90px #0009;backdrop-filter:blur(12px)}
+.intro-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(220,193,132,.16);pointer-events:none}
+.intro-kicker{font:10px 'Cormorant Garamond';letter-spacing:.5em;color:var(--gold)}.wax{width:68px;height:68px;border-radius:50%;margin:22px auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#dba8a0,#8d343b 65%,#4b1c24);box-shadow:0 7px 22px #0008,inset 0 2px 7px #fff5;color:#f7dfb7;font:28px Georgia;cursor:pointer;transition:.35s}.wax:hover{transform:scale(1.08) rotate(-8deg);filter:brightness(1.12)}
+.intro h1{font:400 35px 'Cormorant Garamond','Noto Serif SC';letter-spacing:.16em;margin:10px 0;color:#f1e5cd}.intro p{font-size:11px;line-height:2.1;letter-spacing:.12em;color:#c6cbb9;margin:8px 0 20px}.enter{border:1px solid #d9bd82;background:linear-gradient(110deg,#e5d1a4,#b18c55);color:#182319;padding:12px 26px;font:11px 'Noto Serif SC';letter-spacing:.25em;cursor:pointer}
+.hero{position:fixed;z-index:4;top:14%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.5s;text-shadow:0 2px 25px #000}
+body.entered .hero{opacity:1}.hero .eyebrow{font:10px 'Cormorant Garamond';letter-spacing:.52em;color:var(--gold)}.hero h2{font:400 clamp(32px,6vw,65px) 'Cormorant Garamond','Noto Serif SC';letter-spacing:.14em;margin:10px 0 4px}.hero p{font-size:10px;letter-spacing:.22em;color:#c5cbb9;margin:0}
+.footer{position:fixed;z-index:4;bottom:24px;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1s}.entered .footer{opacity:1}.footer div:first-child{font-size:10px;letter-spacing:.2em;color:#d6c69d;text-shadow:0 2px 12px #000}.footer small{display:block;margin-top:8px;font:12px 'Cormorant Garamond';letter-spacing:.2em;color:var(--gold)}
+.panel{position:fixed;z-index:12;right:20px;top:50%;transform:translateY(-50%);width:min(370px,calc(100vw - 28px));max-height:84vh;overflow:auto;padding:24px;background:linear-gradient(145deg,rgba(20,43,32,.96),rgba(5,16,12,.97));border:1px solid var(--line);box-shadow:0 20px 80px #000b;backdrop-filter:blur(22px);display:none}
+.panel.open{display:block;animation:slide .35s ease}@keyframes slide{from{opacity:0;translate:20px 0}to{opacity:1;translate:0 0}}
+.panel h3{font:400 26px 'Cormorant Garamond','Noto Serif SC';letter-spacing:.08em;color:var(--gold);margin:0 0 6px}.sub{font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 18px}
+.close{position:absolute;right:13px;top:10px;border:0;background:none;color:#d7cfbb;font-size:23px;cursor:pointer}
+label{display:block;font-size:10px;letter-spacing:.12em;color:#d3d3c4;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;background:rgba(0,0,0,.25);border:1px solid rgba(220,196,139,.22);border-radius:1px;color:#f5ecd9;font:12px 'Noto Serif SC';outline:none}textarea{min-height:95px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold)}input[type=file]{font-size:10px;padding:9px}select option{background:#10251b}
+.submit{width:100%;margin-top:16px;padding:13px;background:linear-gradient(110deg,#e1c78f,#aa8950);border:0;color:#172016;font:500 11px 'Noto Serif SC';letter-spacing:.22em;cursor:pointer}.submit:disabled{opacity:.55}
+.status{font-size:10px;line-height:1.7;color:var(--gold);margin-top:10px;min-height:15px}.hint{font-size:10px;line-height:1.8;color:#aebaaa;margin-top:14px}
+.modal{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.letter{position:relative;width:min(490px,100%);max-height:88vh;overflow:auto;padding:36px 30px 28px;background:linear-gradient(145deg,#f5eddb,#e8dcc1);color:#332c20;box-shadow:0 25px 100px #000b;border:1px solid #c7aa72;animation:unfold .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-16deg) translateY(20px)}to{opacity:1;transform:none}}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid rgba(145,109,57,.35);pointer-events:none}.letter .seal{font-size:28px;text-align:center;color:#987344}.letter h3{text-align:center;font:500 29px 'Cormorant Garamond','Noto Serif SC';color:#785735;margin:8px 0}.from{text-align:center;font-size:10px;color:#8e7b5d;letter-spacing:.12em}.words{font-size:13px;line-height:2;white-space:pre-wrap;margin:22px 0}.letter img,.letter video{max-width:100%;max-height:300px;display:block;margin:12px auto}.letter .close{color:#78664c}
+#toast{position:fixed;z-index:30;left:50%;bottom:75px;transform:translateX(-50%);background:#10271c;border:1px solid var(--line);padding:10px 16px;font-size:11px;color:#f1e5cb;opacity:0;transition:.25s;pointer-events:none}#toast.show{opacity:1}
+@media(max-width:700px){header{padding:17px 15px}.brand{font-size:12px}.nav button{padding:8px 10px;font-size:9px}.hero{top:15%}.hero p{font-size:9px}.panel{right:12px;left:12px;top:auto;bottom:10px;transform:none;width:auto;max-height:78vh}.footer{bottom:17px}.intro-card{padding:30px 20px}.letter{padding:30px 22px 22px}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas><div class="grain"></div><div class="vignette"></div>
+<section class="intro" id="intro"><div class="intro-card"><div class="intro-kicker">NOËL · WINTER 2026</div><div class="wax" id="wax">✦</div><h1>一封冬日来信</h1><p>轻轻启封，让雪落进森林。<br>把想说的话，留在这棵树上。</p><button class="enter" id="enter">轻 启 · ENTER</button></div></section>
+<header><div class="brand">NOËL <small>THE CHRISTMAS WISH GARDEN</small></div><nav class="nav"><button id="settingsBtn">云端设置</button><button id="shareBtn">分享 ↗</button><button id="writeBtn">留下心愿 ＋</button></nav></header>
+<div class="hero"><div class="eyebrow">A LITTLE MAGIC IN DECEMBER</div><h2>圣诞心愿秘境</h2><p>在星光与雪之间，收藏每一份温柔</p></div>
+<div class="footer"><div>拖动旋转 · 滚轮缩放 · 轻触树上的星星拆开信件</div><small id="counter">WISHES ON THE TREE · 0</small></div>
+<section class="panel" id="compose"><button class="close" data-close="compose">×</button><h3>寄出一份心意</h3><p class="sub">WRITE A WISH · LEAVE A LITTLE LIGHT</p>
+<form id="letterForm">
+<label>寄信人 / FROM</label><input id="sender" maxlength="30" placeholder="留下你的名字" required>
+<label>收信人 / TO</label><input id="recipient" maxlength="30" placeholder="想把这封信送给谁？">
+<label>信件内容 / MESSAGE</label><textarea id="message" maxlength="1200" placeholder="愿你在这个冬天，被温柔以待……" required></textarea>
+<label>信纸颜色 / PAPER</label><select id="paper"><option value="#f5eddb">香槟奶油</option><option value="#f0d9d5">雾玫瑰</option><option value="#dce6d8">鼠尾草绿</option><option value="#dce4ed">冬日冰蓝</option><option value="#e8ddc7">复古羊皮纸</option></select>
+<label>添加图片或视频 / MEDIA · 最多 4 个</label><input id="media" type="file" accept="image/*,video/*" multiple>
+<div class="status" id="uploadStatus">支持图片和视频；单个文件最大 20MB。</div>
+<button class="submit" id="sendBtn" type="submit">把心愿挂上树梢</button></form></section>
+<section class="panel" id="settings"><button class="close" data-close="settings">×</button><h3>云端花园设置</h3><p class="sub">CONNECT YOUR SHARED GARDEN</p>
+<p class="hint">连接 Supabase 后，朋友打开同一个网址就能看到同一棵树、共同留言。只填公开 anon / publishable key，绝不要填 service_role / secret key。</p>
+<label>PROJECT URL</label><input id="supabaseUrl" placeholder="https://xxxx.supabase.co"><label>ANON / PUBLISHABLE KEY</label><input id="supabaseKey" placeholder="公开 anon / publishable key">
+<button class="submit" id="connectBtn">保存并连接</button><div class="status" id="connectionStatus"></div><button class="iconbtn" style="width:100%;margin-top:12px" id="sqlBtn">复制数据库初始化 SQL</button></section>
+<div class="modal" id="letterModal"><article class="letter" id="letterPaper"><button class="close" id="letterClose">×</button><div class="seal">✦</div><h3 id="letterTitle">一封来自冬日的信</h3><div class="from" id="letterFrom"></div><div class="words" id="letterWords"></div><div id="letterMedia"></div><div class="from">MAY YOUR CHRISTMAS BE FILLED WITH LIGHT</div></article></div><div id="toast"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const $=id=>document.getElementById(id),toast=s=>{let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
+const SQL=`create table if not exists public.wishes (id uuid primary key default gen_random_uuid(),sender text not null,recipient text default '',message text not null,paper text default '#f5eddb',media jsonb default '[]'::jsonb,created_at timestamptz default now());
+alter table public.wishes enable row level security;
+drop policy if exists "Public read wishes" on public.wishes;
+create policy "Public read wishes" on public.wishes for select to anon using (true);
+drop policy if exists "Public insert wishes" on public.wishes;
+create policy "Public insert wishes" on public.wishes for insert to anon with check (char_length(sender) between 1 and 30 and char_length(message) between 1 and 1200);
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('wish-media','wish-media',true,20971520,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime']) on conflict(id) do update set public=true,file_size_limit=20971520;
+drop policy if exists "Public read media" on storage.objects;
+create policy "Public read media" on storage.objects for select to anon using(bucket_id='wish-media');
+drop policy if exists "Public upload media" on storage.objects;
+create policy "Public upload media" on storage.objects for insert to anon with check(bucket_id='wish-media');
+do $$ begin if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='wishes') then alter publication supabase_realtime add table public.wishes; end if; end $$;`;
+let supabase=null,wishes=[],channel=null;
+const saved=JSON.parse(localStorage.getItem('noel_cloud')||'{}');$('supabaseUrl').value=saved.url||'';$('supabaseKey').value=saved.key||'';
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
+$('writeBtn').onclick=()=>openPanel('compose');$('settingsBtn').onclick=()=>openPanel('settings');
+function openPanel(id){$('compose').classList.remove('open');$('settings').classList.remove('open');$(id).classList.add('open')}
+$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('链接已复制，发给朋友吧！')}catch{toast('复制浏览器地址栏中的网址即可分享。')}};
+$('sqlBtn').onclick=async()=>{try{await navigator.clipboard.writeText(SQL);toast('SQL 已复制，请到 Supabase SQL Editor 运行。')}catch{toast('复制失败，请手动复制部署说明中的 SQL。')}};
+$('connectBtn').onclick=async()=>{const url=$('supabaseUrl').value.trim().replace(/\/$/,''),key=$('supabaseKey').value.trim();if(!url.startsWith('https://')||!key){$('connectionStatus').textContent='请检查 Project URL 和公开 Key。';return}$('connectionStatus').textContent='连接中……';try{const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabase=createClient(url,key);localStorage.setItem('noel_cloud',JSON.stringify({url,key}));await sync();subscribe();$('connectionStatus').textContent='连接成功！这棵树已连接云端。';toast('云端花园已连接。')}catch(e){$('connectionStatus').textContent='连接失败：'+e.message}};
+async function sync(){let{data,error}=await supabase.from('wishes').select('*').order('created_at').limit(250);if(error)throw error;wishes=data||[];rebuild();updateCount()}
+function subscribe(){if(channel)supabase.removeChannel(channel);channel=supabase.channel('noel-wishes').on('postgres_changes',{event:'INSERT',schema:'public',table:'wishes'},p=>{if(!wishes.some(w=>w.id===p.new.id)){wishes.push(p.new);addWishObject(p.new,wishes.length-1);updateCount()}}).subscribe()}
+function updateCount(){$('counter').textContent=`WISHES ON THE TREE · ${wishes.length}`}
+$('letterForm').onsubmit=async e=>{e.preventDefault();if(!supabase){openPanel('settings');toast('先连接云端，才能与朋友共享留言。');return}const files=[...$('media').files];if(files.length>4){toast('最多添加 4 个文件。');return}$('sendBtn').disabled=true;$('uploadStatus').textContent='正在上传媒体……';try{let media=[];for(const f of files){if(f.size>20*1024*1024)throw Error('单个文件不能超过 20MB');let ext=(f.name.split('.').pop()||'bin').replace(/[^a-z0-9]/gi,''),path=crypto.randomUUID()+'.'+ext;let{error}=await supabase.storage.from('wish-media').upload(path,f,{contentType:f.type});if(error)throw error;let{data}=supabase.storage.from('wish-media').getPublicUrl(path);media.push({url:data.publicUrl,type:f.type,name:f.name})}let row={sender:$('sender').value.trim(),recipient:$('recipient').value.trim(),message:$('message').value.trim(),paper:$('paper').value,media};let{data,error}=await supabase.from('wishes').insert(row).select().single();if(error)throw error;if(data&&!wishes.some(w=>w.id===data.id)){wishes.push(data);addWishObject(data,wishes.length-1);updateCount()}$('letterForm').reset();$('uploadStatus').textContent='心愿已挂上树梢。';$('compose').classList.remove('open');toast('你的心意已送达 ✨')}catch(err){$('uploadStatus').textContent='保存失败：'+err.message;toast('发送失败，请检查云端配置。')}finally{$('sendBtn').disabled=false}};
+$('letterClose').onclick=()=>$('letterModal').classList.remove('show');$('letterModal').onclick=e=>{if(e.target===$('letterModal'))$('letterModal').classList.remove('show')};
+function showWish(w){$('letterPaper').style.background=w.paper||'#f5eddb';$('letterTitle').textContent=w.recipient?'致 '+w.recipient:'一封来自冬日的信';$('letterFrom').textContent='FROM · '+w.sender;$('letterWords').textContent=w.message;$('letterMedia').innerHTML='';(w.media||[]).forEach(m=>{let el=document.createElement(m.type?.startsWith('video/')?'video':'img');el.src=m.url;if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true}else el.alt='留言照片';$('letterMedia').appendChild(el)});$('letterModal').classList.add('show')}
+$('enter').onclick=$('wax').onclick=()=>{document.body.classList.add('entered');$('intro').classList.add('gone');controls.autoRotate=true};
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x06110f);scene.fog=new THREE.FogExp2(0x06110f,.027);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,3.5,12);
+const renderer=new THREE.WebGLRenderer({canvas:$('world'),antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.045;controls.minDistance=6;controls.maxDistance=19;controls.maxPolarAngle=Math.PI*.83;controls.target.set(0,2.35,0);controls.autoRotate=false;controls.autoRotateSpeed=.22;
+scene.add(new THREE.HemisphereLight(0xbad9cf,0x172018,1.8));const warm=new THREE.PointLight(0xffd79a,120,28);warm.position.set(3,7,5);scene.add(warm);const teal=new THREE.PointLight(0x4cae91,85,28);teal.position.set(-5,5,-4);scene.add(teal);const rim=new THREE.PointLight(0x9eb9d6,55,20);rim.position.set(1,4,-8);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(13,96),new THREE.MeshStandardMaterial({color:0x0b211b,roughness:.18,metalness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.14;scene.add(floor);
+const lake=new THREE.Mesh(new THREE.CircleGeometry(5.5,96),new THREE.MeshPhysicalMaterial({color:0x102b2b,metalness:.88,roughness:.12,clearcoat:1,clearcoatRoughness:.04}));lake.rotation.x=-Math.PI/2;lake.position.set(0,-.125,0);scene.add(lake);
+const tree=new THREE.Group();scene.add(tree);const green=new THREE.MeshPhysicalMaterial({color:0x14553c,roughness:.48,metalness:.18,clearcoat:.8,clearcoatRoughness:.22});
+for(let i=0;i<7;i++){let r=2.35-i*.29,cone=new THREE.Mesh(new THREE.ConeGeometry(r,1.5,12,1),green);cone.position.y=.85+i*.67;tree.add(cone)}
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.26,.34,1.15,12),new THREE.MeshStandardMaterial({color:0x67432c,roughness:.9}));trunk.position.y=.05;tree.add(trunk);
+const gold=new THREE.MeshStandardMaterial({color:0xd8b56a,metalness:.86,roughness:.18,emissive:0x56320c,emissiveIntensity:.5}),ruby=new THREE.MeshPhysicalMaterial({color:0x9e333d,metalness:.45,roughness:.12,clearcoat:1}),jade=new THREE.MeshPhysicalMaterial({color:0x86b6a0,metalness:.35,roughness:.1,clearcoat:1});
+const garlandPts=[];for(let i=0;i<260;i++){let t=i/259,y=.3+t*5.1,r=2.35*(1-y/6.6)+.1,a=t*Math.PI*15;garlandPts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r))}
+tree.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(garlandPts),new THREE.LineBasicMaterial({color:0xd5b875,transparent:true,opacity:.6})));
+const lights=new THREE.Group();tree.add(lights);garlandPts.forEach((p,i)=>{if(i%3===0){let b=new THREE.Mesh(new THREE.SphereGeometry(.045,9,9),new THREE.MeshBasicMaterial({color:0xffe4a4}));b.position.copy(p);lights.add(b)}});
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.39,1),new THREE.MeshPhysicalMaterial({color:0xffdfa0,metalness:.9,roughness:.08,emissive:0xc17c25,emissiveIntensity:1.7}));star.position.y=6.2;tree.add(star);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(18,48,32,0,Math.PI*2,0,Math.PI/2),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{time:{value:0}},vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float time;varying vec3 vP;void main(){float h=normalize(vP).y;float band=sin(vP.x*.42+vP.z*.25+time*.16)*.5+.5;vec3 a=vec3(.015,.055,.045),b=vec3(.025,.19,.14),c=vec3(.16,.22,.19);float glow=smoothstep(.05,.8,h)*band*.38;gl_FragColor=vec4(mix(mix(a,b,glow),c,smoothstep(.58,1.,h)*.2),1.);}`}));scene.add(dome);
+const snowN=1000,snowGeo=new THREE.BufferGeometry(),snowPos=new Float32Array(snowN*3),snowSpeed=[];for(let i=0;i<snowN;i++){snowPos[i*3]=(Math.random()-.5)*22;snowPos[i*3+1]=Math.random()*12;snowPos[i*3+2]=(Math.random()-.5)*18;snowSpeed.push(.004+Math.random()*.014)}snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xf2f0e6,size:.035,transparent:true,opacity:.72}));scene.add(snow);
+const wishGroup=new THREE.Group();tree.add(wishGroup);let pickables=[];
+function makeSoftMaterial(color){return new THREE.MeshPhysicalMaterial({color,roughness:.25,metalness:.12,clearcoat:1,clearcoatRoughness:.08})}
+function addWishObject(w,i){const a=i*2.399,y=.65+(i%24)*.225,r=2.2*(1-y/6.5)+.18,g=new THREE.Group();g.position.set(Math.cos(a)*r,y,Math.sin(a)*r);g.userData.baseY=y;g.rotation.y=-a;
+ // Original soft mochi-like charm: rounded body, tiny face and gold hanging loop
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.145,24,20),makeSoftMaterial(i%3===0?0xe5d2a8:i%3===1?0xb5cbb3:0xe2a8a1));body.scale.set(1.08,.92,.84);body.userData.wishId=w.id;body.userData.group=g;g.add(body);
+ const eyeMat=new THREE.MeshBasicMaterial({color:0x25352c});for(let j of [-1,1]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.014,8,8),eyeMat);eye.position.set(j*.043,.015,.119);g.add(eye)}
+ const smile=new THREE.Mesh(new THREE.TorusGeometry(.025,.004,6,12,Math.PI),new THREE.MeshBasicMaterial({color:0x795a45}));smile.position.set(0,-.03,.12);smile.rotation.z=Math.PI;g.add(smile);
+ const loop=new THREE.Mesh(new THREE.TorusGeometry(.047,.009,7,16),gold);loop.position.y=.16;g.add(loop);wishGroup.add(g);pickables.push(body)}
+function rebuild(){wishGroup.clear();pickables=[];wishes.forEach(addWishObject)}
+
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();$('world').addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);let hit=ray.intersectObjects(pickables);if(hit.length){let id=hit[0].object.userData.wishId,w=wishes.find(x=>x.id===id);if(w){controls.autoRotate=false;showWish(w)}}});
+
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();controls.update();star.rotation.y=t*.32;star.position.y=6.2+Math.sin(t*1.4)*.055;dome.material.uniforms.time.value=t;lights.children.forEach((b,i)=>b.scale.setScalar(.75+.28*Math.sin(t*2+i*.31)));const p=snow.geometry.attributes.position;for(let i=0;i<snowN;i++){p.array[i*3+1]-=snowSpeed[i];p.array[i*3]+=.0018*Math.sin(t+i);if(p.array[i*3+1]<0){p.array[i*3+1]=12;p.array[i*3]=(Math.random()-.5)*22}}p.needsUpdate=true;wishGroup.children.forEach((g,i)=>{g.position.y=g.userData.baseY+Math.sin(t*1.4+i)*.025;g.rotation.z=Math.sin(t+i)*.035;const b=g.children[0];b.scale.y=.92+Math.sin(t*2+i)*.035;b.scale.x=1.08-Math.sin(t*2+i)*.025});renderer.render(scene,camera)}animate();
+async function init(){if(saved.url&&saved.key){try{const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabase=createClient(saved.url,saved.key);await sync();subscribe()}catch(e){$('connectionStatus').textContent='云端连接未成功，请检查设置。'}}}init();
+</script>
+</body></html>
